@@ -84,11 +84,15 @@ export const signup = async (req, res) => {
         .json({ message: "Name must be at least 2 characters long" });
     }
 
-    const passwordRegex = /^(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
+    if (!email || typeof email !== "string" || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return res.status(400).json({ message: "Please enter a valid email address" });
+    }
+
+    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
     if (!password || typeof password !== "string" || !passwordRegex.test(password)) {
       return res.status(400).json({
         message:
-          "Password must be at least 8 characters long, include an uppercase letter, a digit, and a special character",
+          "Password must be at least 8 characters with 1 uppercase, 1 lowercase, 1 digit, and 1 special character",
       });
     }
 
@@ -274,11 +278,11 @@ export const resetPassword = async (req, res) => {
     return res.status(400).json({ message: "New password and confirm password do not match." });
   }
 
-  const passwordRegex = /^(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
+  const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
   if (!passwordRegex.test(newPassword)) {
     return res.status(400).json({
       message:
-        "Password must be at least 8 characters long, include an uppercase letter, a digit, and a special character",
+        "Password must be at least 8 characters with 1 uppercase, 1 lowercase, 1 digit, and 1 special character",
     });
   }
 
@@ -520,12 +524,12 @@ export const updateProfile = async (req, res) => {
           .status(401)
           .json({ success: false, message: "Current password is incorrect" });
       }
-      const passwordRegex = /^(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
+      const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
       if (!newPassword || !passwordRegex.test(newPassword)) {
         return res.status(400).json({
           success: false,
           message:
-            "New Password must be at least 8 characters long, include an uppercase letter, a digit, and a special character",
+            "New Password must be at least 8 characters with 1 uppercase, 1 lowercase, 1 digit, and 1 special character",
         });
       }
       user.password = await bcrypt.hash(newPassword, 10);
