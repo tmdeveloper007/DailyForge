@@ -132,9 +132,9 @@ const passwordStrength = getPasswordStrength(password);
     if (name.trim().length < 2) {
       newErrors.name = "Name must be at least 2 characters long";
     }
-    const passwordRegex = /^(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
+    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
     if (!passwordRegex.test(password)) {
-      newErrors.password = "Password: min 8 chars, 1 uppercase, 1 digit, 1 special character";
+      newErrors.password = "Password must be at least 8 characters with 1 uppercase, 1 lowercase, 1 digit, and 1 special character";
     }
     if (password !== confirmPassword) {
       newErrors.confirmPassword = "Passwords do not match";
