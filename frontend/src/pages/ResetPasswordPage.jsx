@@ -43,10 +43,10 @@ const ResetPasswordPage = () => {
       return;
     }
 
-    const passwordRegex = /^(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
+    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
     if (!passwordRegex.test(newPassword)) {
       setError(
-        "Password must be at least 8 characters long, include an uppercase letter, a digit, and a special character."
+        "Password must be at least 8 characters with 1 uppercase, 1 lowercase, 1 digit, and 1 special character."
       );
       return;
     }
